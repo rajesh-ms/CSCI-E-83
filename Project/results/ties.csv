@@ -1,0 +1,26 @@
+cohort,unit_key,selected_source_id,approval_date,candidate_source_ids,ambiguous_source_ids,outcome_changes,therapy_changes
+primary,brentuximab vedotin,p14-r07,2011-08-19,"[""p14-r07"", ""p14-r08""]",[],True,False
+primary,cetuximab,p16-r05,2004-02-12,"[""p16-r05"", ""p16-r04""]",[],False,False
+primary,ciprofloxacin,p16-r25,2000-08-30,"[""p16-r25"", ""p16-r26"", ""p17-r01"", ""p16-r23"", ""p16-r24""]",[],True,False
+primary,larotrectinib,p09-r11,2018-11-26,"[""p09-r11"", ""p09-r12""]",[],False,False
+primary,levofloxacin,p15-r20,2004-11-24,"[""p15-r20"", ""p15-r21"", ""p15-r22""]",[],False,False
+primary,lopinavir: ritonavir,p16-r21,2000-09-15,"[""p16-r21"", ""p16-r22""]",[],False,False
+primary,selpercatinib,p07-r12,2020-05-08,"[""p07-r12"", ""p07-r14"", ""p07-r13""]",[],False,False
+products,adcetris,p14-r07,2011-08-19,"[""p14-r07"", ""p14-r08""]",[],True,False
+products,cipro,p16-r25,2000-08-30,"[""p16-r25"", ""p16-r26"", ""p17-r01"", ""p16-r23"", ""p16-r24""]",[],True,False
+products,erbitux,p16-r05,2004-02-12,"[""p16-r05"", ""p16-r04""]",[],False,False
+products,jadenu,p12-r17,2015-03-30,"[""p12-r17"", ""p12-r18""]",[],True,False
+products,jadenu sprinkle,p11-r04,2017-05-18,"[""p11-r04"", ""p11-r05""]",[],False,False
+products,kaletra,p16-r21,2000-09-15,"[""p16-r21"", ""p16-r22""]",[],False,False
+products,levaquin,p15-r20,2004-11-24,"[""p15-r20"", ""p15-r21"", ""p15-r22""]",[],False,False
+products,retevmo,p07-r12,2020-05-08,"[""p07-r12"", ""p07-r14"", ""p07-r13""]",[],False,False
+products,vitrakvi,p09-r11,2018-11-26,"[""p09-r11"", ""p09-r12""]",[],False,False
+window,brentuximab vedotin,p14-r07,2011-08-19,"[""p14-r07"", ""p14-r08""]",[],True,False
+window,cetuximab,p16-r05,2004-02-12,"[""p16-r05"", ""p16-r04""]",[],False,False
+window,larotrectinib,p09-r11,2018-11-26,"[""p09-r11"", ""p09-r12""]",[],False,False
+window,levofloxacin,p15-r20,2004-11-24,"[""p15-r20"", ""p15-r21"", ""p15-r22""]",[],False,False
+window,selpercatinib,p07-r12,2020-05-08,"[""p07-r12"", ""p07-r14"", ""p07-r13""]",[],False,False
+oncology,brentuximab vedotin,p14-r07,2011-08-19,"[""p14-r07"", ""p14-r08""]",[],True,False
+oncology,cetuximab,p16-r05,2004-02-12,"[""p16-r05"", ""p16-r04""]",[],False,False
+oncology,larotrectinib,p09-r11,2018-11-26,"[""p09-r11"", ""p09-r12""]",[],False,False
+oncology,selpercatinib,p07-r12,2020-05-08,"[""p07-r12"", ""p07-r14"", ""p07-r13""]",[],False,False

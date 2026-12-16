@@ -1,0 +1,12 @@
+# Python 3.13; use requirements-lock.txt for the verified Windows environment.
+pdfplumber
+pandas
+numpy
+scipy
+statsmodels
+matplotlib
+ipykernel
+nbformat
+nbclient
+nbconvert
+pytest
