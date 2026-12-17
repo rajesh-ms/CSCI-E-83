@@ -6,6 +6,17 @@ import statsmodels.api as sm
 from statsmodels.stats.multitest import multipletests
 
 
+def cohort_label(key):
+    labels = {"primary": "Established name", "products": "Proprietary name",
+              "window": "First per name, 2001-2020", "oncology": "Oncology only, 2001-2020"}
+    if key.startswith("tie: "):
+        alternatives = key.removeprefix("tie: ").split("; ")
+        if len(alternatives) > 1:
+            return "Alternate " + " + ".join(item.split(": ")[1] for item in alternatives)
+        return "Alternate " + alternatives[0]
+    return labels[key]
+
+
 def _counts(rows, oncology_only=False):
     groups = ("oncology",) if oncology_only else ("oncology", "other")
     if any(r["therapy"] not in groups or r["era"] not in ("early", "late")
@@ -33,13 +44,20 @@ def secondary_checks(primary):
         return {"fisher": exact, "glm": {"estimable": False, "reason": "A cell has all or no conversions."}}
     x = np.asarray([[1, int(r["era"] == "late"), int(r["therapy"] == "oncology"),
                      int(r["era"] == "late" and r["therapy"] == "oncology")] for r in primary])
-    model = sm.GLM([r["converted5"] for r in primary], x, family=sm.families.Binomial()).fit()
-    if not model.converged or not np.isfinite(model.conf_int()).all():
+    # The nested model omits only the last column (era by therapeutic group).
+    y = [r["converted5"] for r in primary]
+    additive = sm.GLM(y, x[:, :3], family=sm.families.Binomial()).fit()
+    model = sm.GLM(y, x, family=sm.families.Binomial()).fit()
+    if any(not fit.converged or not np.isfinite(fit.aic) or not np.isfinite(fit.conf_int()).all()
+           for fit in (additive, model)):
         return {"fisher": exact, "glm": {"estimable": False, "reason": "Nonconvergence or unbounded interval."}}
     names = ("intercept: early other", "late", "oncology", "late x oncology")
-    return {"fisher": exact, "glm": {"estimable": True, "log_odds": {
+    coefficients = {
         name: {"estimate": float(est), "ci": list(map(float, ci))}
-        for name, est, ci in zip(names, model.params, model.conf_int())}}}
+        for name, est, ci in zip(names, model.params, model.conf_int())
+    }
+    return {"fisher": exact, "glm": {"estimable": True, "log_odds": coefficients,
+                                     "aic": {"additive": float(additive.aic), "interaction": float(model.aic)}}}
 
 
 def compare_cohorts(cohorts: dict, seed: int) -> dict:

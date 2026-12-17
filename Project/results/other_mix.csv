@@ -1,0 +1,15 @@
+condition,era,n,converted
+HIV,early,10,10
+HIV,late,0,0
+Duchenne muscular dystrophy,early,0,0
+Duchenne muscular dystrophy,late,3,0
+Anthrax,early,2,1
+Anthrax,late,0,0
+Chagas disease,early,0,0
+Chagas disease,late,2,1
+Fabry disease,early,1,0
+Fabry disease,late,1,0
+Iron overload,early,1,0
+Iron overload,late,1,0
+Single-record indications,early,4,3
+Single-record indications,late,9,1

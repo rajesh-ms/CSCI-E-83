@@ -11,12 +11,21 @@ import nbformat
 from nbclient import NotebookClient
 from nbconvert import HTMLExporter
 
-from src.reporting import merge_reviews, run_analysis
+from src.reporting import run_analysis
 
 ROOT = Path(__file__).resolve().parent
 FINAL_NAME = "Rajesh_Singh_CSCI_E83_Final_Report"
 SEED = 20260930
-MODULES = ("source", "cohorts", "inference", "describe", "comparisons", "reporting")
+# Dependency order is also the reading order of the source appendix.
+MODULES = {
+    "source": "Extract and audit the FDA report",
+    "cohorts": "Select uses and determine the five-year outcome",
+    "inference": "Estimate changes and uncertainty",
+    "describe": "Summarize approval histories and select checks",
+    "comparisons": "Compare models and alternative cohorts",
+    "figures": "Draw figures and describe them in text",
+    "reporting": "Validate the evidence and assemble the findings",
+}
 
 
 def run_notebook(notebook, directory):
@@ -42,18 +51,33 @@ def notebook_template(pdf, manifest, reviews):
     sources = {m: (ROOT / "src" / (m+".py")).read_text(encoding="utf-8") for m in MODULES}
     encoded = base64.b64encode(zlib.compress(json.dumps(sources).encode("utf-8"), 9)).decode("ascii")
     file_b64 = base64.b64encode(pdf).decode("ascii")
-    doc = new.new_notebook(metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
+    doc = new.new_notebook(metadata={"title": "Five years after FDA accelerated approval",
+                                    "kernelspec": {"name": "python3", "display_name": "Python 3",
+                                                   "language": "python"}})
     cells = doc.cells
     hide = {"jupyter": {"source_hidden": True}, "tags": ["hide-input"]}
-    md = lambda text: cells.append(new.new_markdown_cell(text))
-    code = lambda text: cells.append(new.new_code_cell(text, metadata=hide.copy()))
+
+    def md(text):
+        cells.append(new.new_markdown_cell(text))
+
+    def code(text):
+        cells.append(new.new_code_cell(text, metadata=hide.copy()))
+
+    def section(name, figure=None):
+        text = f"display(Markdown(sections[{name!r}]))"
+        if figure:
+            text += f"\nshow_figure({figure!r})"
+        code(text)
+
     md("# Five years after FDA accelerated approval\n\n"
-       "CSCI E-83 independent project · Rajesh Singh · CDER report as of September 30, 2026\n\n"
-       "How often did the FDA grant traditional approval within five years of accelerated approval? "
-       "I compared uses that received accelerated approval in 2000-2009 with those approved in 2010-2020. "
-       "The distinction matters for policy analysts tracking these decisions: a drug that converted in year eight "
-       "still had no resolution at year five.")
-    code(f"""import base64, io, json, sys, types, zlib
+       "Rajesh Singh  \n"
+       "CSCI E-83: Foundations of Data Science II  \n"
+       "Graduate Independent Project | December 17, 2026  \n"
+       "Data source: FDA CDER Accelerated Approvals Report, as of September 30, 2026\n\n"
+       "## Executive summary")
+    # Keep the large offline payload out of the calculation cells and source listings.
+    code(f"""# Offline inputs: report, manifest, annotations and the modules listed in Appendix B.
+import base64, io, json, sys, types, zlib
 from IPython.display import display, Markdown, Image
 import matplotlib
 matplotlib.use('Agg')
@@ -66,56 +90,86 @@ for name, text in module_text.items():
     mod.__package__ = package.__name__
     sys.modules[mod.__name__] = mod
     exec(compile(text, '<embedded ' + name + '.py>', 'exec'), mod.__dict__)
-from cder_five_year_study.reporting import run_analysis, report_text
-from cder_five_year_study.describe import eda_figures
 pdf = base64.b64decode('{file_b64}')
 manifest = json.loads({json.dumps(manifest)!r})
-reviews = json.loads({json.dumps(reviews)!r})
-source, cohorts, eda, results = run_analysis(pdf, manifest, reviews, {SEED})
+reviews = json.loads({json.dumps(reviews)!r})""")
+    analysis_code = f"""from cder_five_year_study.reporting import run_analysis, report_text
+from cder_five_year_study.figures import report_figures
+
+source, cohorts, eda, results = run_analysis(pdf, manifest, reviews, seed={SEED})
 sections = report_text(results, eda)
-figures = eda_figures(eda, cohorts['primary'])
+figures = report_figures(eda, cohorts['primary'], results)
+
+
 def show_figure(name):
+    figure, description = figures[name]
     buf = io.BytesIO()
-    figures[name].savefig(buf, format='png', dpi=140)
-    display(Image(data=buf.getvalue()))
-display(Markdown(sections['intro']))""")
-    md("## Which approvals counted?")
-    code("display(Markdown(sections['audit']))\nshow_figure('annual_approvals')")
-    md("## Outcomes at five years")
-    code("display(Markdown(sections['risks']))\nshow_figure('five_year_outcomes')")
-    md("### How long did FDA review and follow-up take?")
-    code("display(Markdown(sections['timing']))\nshow_figure('resolution_intervals')")
-    md("## Comparing the eras with the same mix of indications\n\n"
-       "Oncology accounted for a larger share of approvals in the later era. To see how much that shift "
-       "mattered, I compared the crude change with a standardized change that gives oncology the same "
-       "weight in both eras.\n\n"
-       "Each rate divides the number of conversions by all selected approvals in that group and era, "
-       "including withdrawals and unresolved cases. I subtracted the earlier rate from the later rate "
-       "within each group, then averaged the two changes using each group's share of the full cohort.")
-    code("display(Markdown(sections['inference']))")
-    md("### How likely was an increase?\n\nFor each group and era, *y* conversions among *n* approvals "
-       "update a `Beta(a, b)` prior to a `Beta(a + y, b + n - y)` posterior. "
-       "I drew 50,000 sets of conversion rates for each choice of prior and calculated the standardized "
-       "change each time, keeping the group weights fixed.")
-    code("display(Markdown(sections['bayes']))")
-    md("### Comparing eras within each group\n\n"
-       "I used a two-sided Fisher exact test for each group and Holm's adjustment for the two tests.")
-    code("display(Markdown(sections['secondary']))\ndisplay(Markdown(sections['sensitivity']))")
-    md("## Verification and limits")
-    code("display(Markdown(sections['limitations']))")
+    figure.savefig(buf, format='png', dpi=140)
+    display(Image(data=buf.getvalue(), alt=description))"""
+    code(analysis_code + "\n\ndisplay(Markdown(sections['intro']))")
+    md("## Data preparation and audit")
+    section("audit")
+    md("## What changed between eras?\n\n### Repeated records and the choice of unit")
+    section("coverage", "annual_approvals")
+    md("### The share of oncology uses")
+    section("composition", "therapy_mix")
+    md("### Outcomes on the fifth anniversary")
+    section("risks", "five_year_outcomes")
+    md("### Why look inside the non-oncology group?")
+    section("mix", "other_mix")
+    md("### Decisions after the five-year cutoff")
+    section("follow_up")
+    md("### Review time and time to a decision")
+    section("timing", "resolution_intervals")
+    md("## Inference: adjusting for the oncology share\n\n"
+       "For each use, the question was whether it had converted by year five. Withdrawals and unresolved "
+       "cases stayed in the denominator. I subtracted the earlier conversion rate from the later rate "
+       "within each therapeutic group. To give oncology the same weight in both eras, I averaged the "
+       "two changes using each group's share of all selected uses [4].\n\n"
+       "### Bootstrap intervals and permutation test")
+    section("inference")
+    md("### How do the Bayesian estimates compare?\n\n"
+       "I modeled each group's conversion rate separately in each era. Under the binomial model, "
+       "*y* conversions among *n* uses update an independent `Beta(a,b)` prior to a `Beta(a+y,b+n-y)` "
+       "posterior. For each choice of prior, I drew 50,000 sets of four rates and calculated the "
+       "standardized change each time using the same weights as in the bootstrap.")
+    section("bayes", "uncertainty")
+    md("### Separate group tests and an interaction model\n\n"
+       "With so few conversions outside oncology in the later era, I used a two-sided Fisher exact test "
+       "to compare eras within each group. I applied Holm's adjustment to the two secondary tests [4].")
+    section("secondary")
+    md("### How much did record selection matter?")
+    section("sensitivity", "sensitivity")
+    md("## Limitations")
+    section("limitations")
+    md("## Conclusions")
+    section("conclusion")
     md("## Sources and reproducibility\n\n"
        "1. FDA, [September 2026 CDER accelerated approvals report](https://www.fda.gov/media/196973/download?attachment); "
        "[quarterly reports](https://www.fda.gov/drugs/nda-and-bla-approvals/accelerated-approvals).\n"
        "2. FDA, [Accelerated Approval](https://www.fda.gov/patients/fast-track-breakthrough-therapy-accelerated-approval-priority-review/accelerated-approval).\n"
-       "3. Liu, Kesselheim and Cliff, [Clinical Benefit and Regulatory Outcomes of Cancer Drugs Receiving Accelerated Approval](https://doi.org/10.1001/jama.2024.2396), *JAMA* 331 (2024), 1471-1479. The authors studied cancer drugs. My comparison covers both CDER groups and follows regulatory decisions for five years.\n"
-       "4. Stephen F. Elston, CSCI E-83 course notebooks: chapters 14 (resampling), 17 (categorical tests), 18 (Bayesian binomial models), and 22 (GLMs).\n\n"
-       "The notebook includes the FDA report, review notes and analysis code. Once you install the project "
-       "requirements, restart the kernel and run all cells in order. You can do this offline without the "
-       f"other project files.\n\nRandom seed: `{SEED}`. PDF SHA-256: `{manifest['sha256']}`.")
-    md("## Appendix: analysis code\n\nThe first calculation cell runs the Python code shown below. "
-       "The last cell returns the results as JSON so you can compare runs.")
-    for name in MODULES:
-        md("### "+name+"\n\n```python\n"+sources[name].rstrip()+"\n```")
+       "3. Liu, Kesselheim and Cliff, [Clinical Benefit and Regulatory Outcomes of Cancer Drugs Receiving Accelerated Approval](https://doi.org/10.1001/jama.2024.2396), *JAMA* 331 (2024), 1471-1479. Liu and colleagues studied cancer drugs. I followed FDA decisions for five years across both oncology and non-oncology uses.\n"
+       "4. Stephen F. Elston, CSCI E-83 course notebooks: chapters 3 and 5 (exploration and perception), "
+       "14 (resampling), 15 (multiple tests), 17 (categorical tests), 18 (Bayesian models) and 22 (GLMs and AIC).\n\n"
+       "You can read the results without running any code. The notebook contains the dated FDA report, "
+       "review notes and analysis code. To rerun it offline, use Python 3.13 with pdfplumber, NumPy, "
+       "SciPy, statsmodels, matplotlib and a Jupyter Python kernel. Restart the kernel and run all "
+       "cells in order.\n\n"
+       f"Seed: `{SEED}`. PDF SHA-256: `{manifest['sha256']}`.")
+    md("## Appendix A. FDA action-document checks\n\n"
+       "Each source ID points to a row in the September PDF. For example, p14-r07 is the seventh "
+       "approval on page 14. The links lead to the supporting documents. Rerunning the notebook "
+       "uses the saved notes without reopening those documents.")
+    section("evidence")
+    md("## Appendix B. Source code\n\n"
+       "The analysis starts with the calls below. The first code cell supplies the PDF, its manifest, "
+       "the review notes and the Python modules listed here. The last script builds the notebook and "
+       "HTML report. You can rerun the notebook without that script or the project directory.\n\n"
+       f"```python\n{analysis_code}\n```")
+    for name, description in MODULES.items():
+        md(f"### {description} ({name}.py)\n\n```python\n{sources[name].rstrip()}\n```")
+    builder = Path(__file__).read_text(encoding="utf-8").rstrip()
+    md(f"### Build the notebook, HTML and data exports (build_report.py)\n\n````python\n{builder}\n````")
     code("display({'application/json': results, 'text/plain': 'Machine-readable September results (JSON).'}, raw=True)")
     return doc
 
@@ -145,7 +199,7 @@ def build():
     for key in ("eligible", "primary", "products", "window", "oncology"):
         _csv(out / (key+".csv"), cohorts[key], ("source_id",))
     _csv(out / "ties.csv", cohorts["ties"], ("cohort", "unit_key", "selected_source_id"))
-    for key in ("outcomes", "annual", "outliers", "checklist"):
+    for key in ("outcomes", "annual", "other_mix", "follow_up", "outliers", "checklist"):
         _csv(out / (key+".csv"), eda[key])
     _json(out / "analysis_summary.json", result)
     # Verify the reported four-cell counts using a second tabulation of the exported CSV.
@@ -162,6 +216,25 @@ def build():
 {% block html_head_js %}{% endblock %}
 {% block html_head_js_mathjax %}{% endblock %}
 {% block html_head_js_mermaidjs %}{% endblock %}
+{% block html_head_css %}
+<style>
+main {max-width: 980px; margin: auto; font-variant-numeric: tabular-nums;}
+main .jp-RenderedHTMLCommon p, main .jp-RenderedMarkdown p {max-width: 83ch; line-height: 1.65;}
+main .jp-RenderedHTMLCommon h2 {color: #21496c; border-bottom: 1px solid #b8cad6; padding-bottom: .35em;}
+main .jp-RenderedHTMLCommon table {font-size: .95em;}
+main .jp-RenderedHTMLCommon th {background: #e7eff4; color: #183754;}
+main .jp-RenderedHTMLCommon td, main .jp-RenderedHTMLCommon th {padding: .55em .75em;}
+main .jp-RenderedHTMLCommon td:first-child {white-space: nowrap;}
+main .jp-RenderedHTMLCommon pre {white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45;}
+main .jp-RenderedImage img {max-width: 100%; height: auto;}
+@media print {main img, main tr {break-inside: avoid;} main h2, main h3 {break-after: avoid;}}
+</style>
+{% endblock html_head_css %}
+{% block data_png scoped %}
+<div class="jp-RenderedImage jp-OutputArea-output">
+<img src="data:image/png;base64,{{ output.data['image/png'] }}" alt="{{ output.metadata['image/png']['alt'] | escape_html }}">
+</div>
+{% endblock data_png %}
 """)
     html, _ = exporter.from_notebook_node(doc)
     (ROOT / (FINAL_NAME+".html")).write_text(html, encoding="utf-8")

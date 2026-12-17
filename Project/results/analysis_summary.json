@@ -166,9 +166,648 @@
       "upper_fence": 17.51334702258727
     }
   },
+  "outliers": [
+    {
+      "measure": "review_months",
+      "value": 34.0,
+      "upper_fence": 13.95,
+      "source_id": "p16-r09",
+      "page": 16,
+      "brand": "FABRAZYME",
+      "approval_date": "2003-04-24",
+      "event_date": "2021-03-11"
+    },
+    {
+      "measure": "review_months",
+      "value": 16.5,
+      "upper_fence": 13.95,
+      "source_id": "p16-r19",
+      "page": 16,
+      "brand": "CAMPATH",
+      "approval_date": "2001-05-07",
+      "event_date": "2007-09-19"
+    },
+    {
+      "measure": "review_months",
+      "value": 21.0,
+      "upper_fence": 13.95,
+      "source_id": "p15-r03",
+      "page": 15,
+      "brand": "AVASTIN",
+      "approval_date": "2008-02-22",
+      "event_date": "2011-11-18"
+    },
+    {
+      "measure": "review_months",
+      "value": 32.4,
+      "upper_fence": 13.95,
+      "source_id": "p14-r05",
+      "page": 14,
+      "brand": "FERRIPROX",
+      "approval_date": "2011-10-14",
+      "event_date": "2021-04-30"
+    },
+    {
+      "measure": "review_months",
+      "value": 28.7,
+      "upper_fence": 13.95,
+      "source_id": "p13-r09",
+      "page": 13,
+      "brand": "NORTHERA",
+      "approval_date": "2014-02-18",
+      "event_date": null
+    },
+    {
+      "measure": "review_months",
+      "value": 14.8,
+      "upper_fence": 13.95,
+      "source_id": "p12-r02",
+      "page": 12,
+      "brand": "EXONDYS 51",
+      "approval_date": "2016-09-19",
+      "event_date": null
+    },
+    {
+      "measure": "review_months",
+      "value": 57.5,
+      "upper_fence": 13.95,
+      "source_id": "p14-r10",
+      "page": 14,
+      "brand": "MAKENA",
+      "approval_date": "2011-02-03",
+      "event_date": "2023-04-06"
+    },
+    {
+      "measure": "review_months",
+      "value": 15.6,
+      "upper_fence": 13.95,
+      "source_id": "p16-r15",
+      "page": 16,
+      "brand": "ZEVALIN",
+      "approval_date": "2002-02-19",
+      "event_date": "2009-09-03"
+    },
+    {
+      "measure": "review_months",
+      "value": 41.3,
+      "upper_fence": 13.95,
+      "source_id": "p16-r01",
+      "page": 16,
+      "brand": "LUVERIS",
+      "approval_date": "2004-10-08",
+      "event_date": "2016-04-12"
+    },
+    {
+      "measure": "review_months",
+      "value": 23.2,
+      "upper_fence": 13.95,
+      "source_id": "p08-r12",
+      "page": 8,
+      "brand": "TRODELVY",
+      "approval_date": "2020-04-22",
+      "event_date": "2021-04-07"
+    },
+    {
+      "measure": "review_months",
+      "value": 29.1,
+      "upper_fence": 13.95,
+      "source_id": "p15-r12",
+      "page": 15,
+      "brand": "THALOMID",
+      "approval_date": "2006-05-25",
+      "event_date": "2014-06-19"
+    },
+    {
+      "measure": "review_months",
+      "value": 19.1,
+      "upper_fence": 13.95,
+      "source_id": "p16-r14",
+      "page": 16,
+      "brand": "REMODULIN",
+      "approval_date": "2002-05-21",
+      "event_date": "2006-03-20"
+    },
+    {
+      "measure": "conversion_years",
+      "value": 17.880903490759753,
+      "upper_fence": 9.609514031485283,
+      "source_id": "p16-r09",
+      "page": 16,
+      "brand": "FABRAZYME",
+      "approval_date": "2003-04-24",
+      "event_date": "2021-03-11"
+    },
+    {
+      "measure": "conversion_years",
+      "value": 11.4798083504449,
+      "upper_fence": 9.609514031485283,
+      "source_id": "p13-r18",
+      "page": 13,
+      "brand": "SIRTURO",
+      "approval_date": "2012-12-28",
+      "event_date": "2024-06-21"
+    },
+    {
+      "measure": "conversion_years",
+      "value": 13.637234770704996,
+      "upper_fence": 9.609514031485283,
+      "source_id": "p16-r05",
+      "page": 16,
+      "brand": "ERBITUX",
+      "approval_date": "2004-02-12",
+      "event_date": "2017-10-02"
+    },
+    {
+      "measure": "conversion_years",
+      "value": 17.5523613963039,
+      "upper_fence": 9.609514031485283,
+      "source_id": "p15-r18",
+      "page": 15,
+      "brand": "CLOLAR",
+      "approval_date": "2004-12-28",
+      "event_date": "2022-07-18"
+    },
+    {
+      "measure": "conversion_years",
+      "value": 12.5201916495551,
+      "upper_fence": 9.609514031485283,
+      "source_id": "p15-r15",
+      "page": 15,
+      "brand": "EXJADE",
+      "approval_date": "2005-11-02",
+      "event_date": "2018-05-11"
+    },
+    {
+      "measure": "conversion_years",
+      "value": 13.754962354551678,
+      "upper_fence": 9.609514031485283,
+      "source_id": "p15-r16",
+      "page": 15,
+      "brand": "ARRANON",
+      "approval_date": "2005-10-28",
+      "event_date": "2019-07-31"
+    }
+  ],
+  "follow_up": [
+    {
+      "therapy": "oncology",
+      "era": "early",
+      "converted": 8,
+      "withdrawn": 3,
+      "ongoing": 1
+    },
+    {
+      "therapy": "oncology",
+      "era": "late",
+      "converted": 6,
+      "withdrawn": 9,
+      "ongoing": 6
+    },
+    {
+      "therapy": "other",
+      "era": "early",
+      "converted": 2,
+      "withdrawn": 2,
+      "ongoing": 0
+    },
+    {
+      "therapy": "other",
+      "era": "late",
+      "converted": 3,
+      "withdrawn": 2,
+      "ongoing": 9
+    }
+  ],
+  "selection": {
+    "ties": 7,
+    "outcome_changes": 2
+  },
+  "other_mix": [
+    {
+      "condition": "HIV",
+      "era": "early",
+      "n": 10,
+      "converted": 10
+    },
+    {
+      "condition": "HIV",
+      "era": "late",
+      "n": 0,
+      "converted": 0
+    },
+    {
+      "condition": "Duchenne muscular dystrophy",
+      "era": "early",
+      "n": 0,
+      "converted": 0
+    },
+    {
+      "condition": "Duchenne muscular dystrophy",
+      "era": "late",
+      "n": 3,
+      "converted": 0
+    },
+    {
+      "condition": "Anthrax",
+      "era": "early",
+      "n": 2,
+      "converted": 1
+    },
+    {
+      "condition": "Anthrax",
+      "era": "late",
+      "n": 0,
+      "converted": 0
+    },
+    {
+      "condition": "Chagas disease",
+      "era": "early",
+      "n": 0,
+      "converted": 0
+    },
+    {
+      "condition": "Chagas disease",
+      "era": "late",
+      "n": 2,
+      "converted": 1
+    },
+    {
+      "condition": "Fabry disease",
+      "era": "early",
+      "n": 1,
+      "converted": 0
+    },
+    {
+      "condition": "Fabry disease",
+      "era": "late",
+      "n": 1,
+      "converted": 0
+    },
+    {
+      "condition": "Iron overload",
+      "era": "early",
+      "n": 1,
+      "converted": 0
+    },
+    {
+      "condition": "Iron overload",
+      "era": "late",
+      "n": 1,
+      "converted": 0
+    },
+    {
+      "condition": "Single-record indications",
+      "era": "early",
+      "n": 4,
+      "converted": 3
+    },
+    {
+      "condition": "Single-record indications",
+      "era": "late",
+      "n": 9,
+      "converted": 1
+    }
+  ],
+  "annual": [
+    {
+      "year": 2000,
+      "n": 9,
+      "selected": 4
+    },
+    {
+      "year": 2001,
+      "n": 3,
+      "selected": 3
+    },
+    {
+      "year": 2002,
+      "n": 6,
+      "selected": 4
+    },
+    {
+      "year": 2003,
+      "n": 5,
+      "selected": 4
+    },
+    {
+      "year": 2004,
+      "n": 13,
+      "selected": 9
+    },
+    {
+      "year": 2005,
+      "n": 4,
+      "selected": 3
+    },
+    {
+      "year": 2006,
+      "n": 6,
+      "selected": 5
+    },
+    {
+      "year": 2007,
+      "n": 3,
+      "selected": 3
+    },
+    {
+      "year": 2008,
+      "n": 9,
+      "selected": 4
+    },
+    {
+      "year": 2009,
+      "n": 3,
+      "selected": 2
+    },
+    {
+      "year": 2010,
+      "n": 4,
+      "selected": 2
+    },
+    {
+      "year": 2011,
+      "n": 6,
+      "selected": 5
+    },
+    {
+      "year": 2012,
+      "n": 7,
+      "selected": 5
+    },
+    {
+      "year": 2013,
+      "n": 5,
+      "selected": 4
+    },
+    {
+      "year": 2014,
+      "n": 11,
+      "selected": 10
+    },
+    {
+      "year": 2015,
+      "n": 11,
+      "selected": 6
+    },
+    {
+      "year": 2016,
+      "n": 10,
+      "selected": 7
+    },
+    {
+      "year": 2017,
+      "n": 21,
+      "selected": 7
+    },
+    {
+      "year": 2018,
+      "n": 18,
+      "selected": 6
+    },
+    {
+      "year": 2019,
+      "n": 14,
+      "selected": 10
+    },
+    {
+      "year": 2020,
+      "n": 45,
+      "selected": 12
+    }
+  ],
+  "peak_brand": {
+    "year": 2020,
+    "brand": "KEYTRUDA",
+    "n": 19
+  },
+  "checklist": [
+    {
+      "source_id": "p14-r07",
+      "page": 14,
+      "era": "late",
+      "therapy": "oncology",
+      "application": "BLA 125388",
+      "brand": "ADCETRIS",
+      "ingredient": "BRENTUXIMAB VEDOTIN",
+      "indication": "FOR THE TREATMENT OF PATIENTS WITH HODGKIN LYMPHOMA AFTER FAILURE OF AUTOLOGOUS STEM CELL TRANSPLANT (ASCT) OR AFTER FAILURE OF AT LEAST TWO PRIOR MULTI-AGENT CHEMOTHERAPY REGIMENS IN PATIENTS WHO ARE NOT ASCT CANDIDATES",
+      "approval_date": "2011-08-19",
+      "status": "converted",
+      "event_date": "2015-08-17",
+      "five_year_state": "converted",
+      "alternative_source_ids": "p14-r08",
+      "action_document_url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/125388Orig1s080s081Ltr.pdf",
+      "verification_status": "verified",
+      "review_note": "BLA 125388/S-080, signed 2015-08-17, fulfilled the Hodgkin lymphoma requirement. The letter explicitly left the same-day sALCL use under accelerated approval. S-097 later addressed the 2011 commitments.",
+      "review_set": "sample",
+      "supporting_url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/125388Orig1s097ltr.pdf"
+    },
+    {
+      "source_id": "p16-r25",
+      "page": 16,
+      "era": "early",
+      "therapy": "other",
+      "application": "NDA 019537 Supplement 38",
+      "brand": "CIPRO",
+      "ingredient": "CIPROFLOXACIN",
+      "indication": "FOR THE TREATMENT OF INHALATIONAL ANTHRAX (POST-EXPOSURE)",
+      "approval_date": "2000-08-30",
+      "status": "converted",
+      "event_date": "2005-01-07",
+      "five_year_state": "converted",
+      "alternative_source_ids": "p16-r23; p16-r24; p16-r26; p17-r01",
+      "action_document_url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/19537s052,19847s030,19857s035,20780s016ltr.pdf",
+      "verification_status": "verified",
+      "review_note": "NDA 19-537/S-052 (2005-01-07), pp. 2-3, fulfills the 2000-08-30 S-038 commitment. The same letter releases 19-858/S-021 (p16-r23) following a withdrawal request. It does not establish a withdrawal date for 20-780/S-008 (p16-r24).",
+      "review_set": "sample",
+      "supporting_url": ""
+    },
+    {
+      "source_id": "p14-r19",
+      "page": 14,
+      "era": "early",
+      "therapy": "oncology",
+      "application": "NDA 022273",
+      "brand": "OFORTA",
+      "ingredient": "FLUDARABINE PHOSPHATE",
+      "indication": "FOR THE TREATMENT OF ADULTS PTS WITH B CELL CHRONIC LYMPHOCYTIC LEUEMIA (CLL) WHOSE DISEASE HAS NOT RESPONDED TO OR WHO HAVE NOT RESPONDED TO OR HAS PROGRESSED DURING OR AFTER TREATMENT WITH AT LEAST ONE STANDARD ALKYLATING-AGENT CONTAINING REGIMEN",
+      "approval_date": "2008-12-18",
+      "status": "withdrawn",
+      "event_date": "2011-12-31",
+      "five_year_state": "withdrawn",
+      "alternative_source_ids": "",
+      "action_document_url": "https://www.govinfo.gov/content/pkg/FR-2012-04-25/html/2012-9943.htm",
+      "verification_status": "verified",
+      "review_note": "77 FR 24724 confirms the 2008-12-18 approval for chronic lymphocytic leukemia (NDA 22-273). Withdrawal was effective 2011-12-31, before the notice appeared in April 2012.",
+      "review_set": "sample",
+      "supporting_url": ""
+    },
+    {
+      "source_id": "p08-r20",
+      "page": 8,
+      "era": "late",
+      "therapy": "other",
+      "application": "NDA 211970",
+      "brand": "VYONDYS 53",
+      "ingredient": "GOLODIRSEN",
+      "indication": "FOR THE TREATMENT OF DUCHENNE MUSCULAR DYSTROPHY (DMD) IN PATIENTS WHO HAVE A CONFIRMED MUTATION OF THE DMD GENE THAT IS AMENABLE TO EXON 53 SKIPPING",
+      "approval_date": "2019-12-12",
+      "status": "ongoing",
+      "event_date": null,
+      "five_year_state": "unresolved",
+      "alternative_source_ids": "",
+      "action_document_url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/211970Orig1s000ltr.pdf",
+      "verification_status": "context",
+      "review_note": "NDA 211970: the 2019-12-12 letter required confirmatory study 4045-301 (p. 4). The 2025-03-13 DailyMed label still describes accelerated approval after the 2024-12-12 cutoff. No final action is claimed.",
+      "review_set": "sample",
+      "supporting_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35c227d1-5b24-44b0-b5d3-f0f6b1c46bd5"
+    },
+    {
+      "source_id": "p16-r12",
+      "page": 16,
+      "era": "early",
+      "therapy": "oncology",
+      "application": "NDA 020541 Supplement 10",
+      "brand": "ARIMIDEX",
+      "ingredient": "ANASTROZOLE",
+      "indication": "FOR THE ADJUVANT TREATMENT OF POSTMENOPAUSAL WOMEN WITH HORMONE RECEPTOR POSITIVE EARLY BREAST CANCER",
+      "approval_date": "2002-09-05",
+      "status": "converted",
+      "event_date": "2005-09-16",
+      "five_year_state": "converted",
+      "alternative_source_ids": "",
+      "action_document_url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/020541s016ltr.pdf",
+      "verification_status": "verified",
+      "review_note": "NDA 20-541/S-016 for adjuvant use in early breast cancer confirms fulfillment of the S-010 commitment on p. 1. The signature on p. 4 is dated 2005-09-16.",
+      "review_set": "sample",
+      "supporting_url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2002/20541se1-010ltr.pdf"
+    },
+    {
+      "source_id": "p16-r17",
+      "page": 16,
+      "era": "early",
+      "therapy": "other",
+      "application": "NDA 021356",
+      "brand": "VIREAD",
+      "ingredient": "TENOFOVIR DISOPROXIL FUMARATE",
+      "indication": "FOR THE TREATMENT OF HIV-1 INFECTION IN ADULTS",
+      "approval_date": "2001-10-26",
+      "status": "converted",
+      "event_date": "2006-03-08",
+      "five_year_state": "converted",
+      "alternative_source_ids": "",
+      "action_document_url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/021356s016ltr.pdf",
+      "verification_status": "verified",
+      "review_note": "NDA 21-356/S-016, p. 1, covers adult HIV-1 and confirms fulfillment under 21 CFR 314.510. The signature on p. 4 dates the decision to 2006-03-08, before the 2006-10-26 cutoff.",
+      "review_set": "sample",
+      "supporting_url": ""
+    },
+    {
+      "source_id": "p13-r06",
+      "page": 13,
+      "era": "late",
+      "therapy": "oncology",
+      "application": "NDA 205858",
+      "brand": "ZYDELIG",
+      "ingredient": "IDELALISIB",
+      "indication": "FOR THE TREATMENT OF RELAPSED FOLLICULAR B-CELL NON-HODGKIN LYMPHOMA (FL) IN PATIENTS WHO HAVE RECEIVED AT LEAST TWO PRIOR SYSTEMIC THERAPIES AND RELAPSED SMALL LYMPHOCYTIC LYMPHOMA (SLL) IN PATIENTS WHO HAVE RECEIVED AT LEAST TWO PRIOR SYSTEMIC THERAPIES",
+      "approval_date": "2014-07-23",
+      "status": "withdrawn",
+      "event_date": "2022-02-18",
+      "five_year_state": "unresolved",
+      "alternative_source_ids": "",
+      "action_document_url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/205858Orig1s016ltr.pdf",
+      "verification_status": "verified",
+      "review_note": "NDA 205858/S-016 removed the two lymphoma indications from labeling on 2022-02-18, the CDER date. Formal withdrawal followed on 2022-05-26 (87 FR 32031). Both dates fall after 2019-07-23.",
+      "review_set": "sample",
+      "supporting_url": "https://www.govinfo.gov/content/pkg/FR-2022-05-26/html/2022-11277.htm"
+    },
+    {
+      "source_id": "p12-r04",
+      "page": 12,
+      "era": "late",
+      "therapy": "other",
+      "application": "NDA 207999",
+      "brand": "OCALIVA",
+      "ingredient": "OBETICHOLIC ACID",
+      "indication": "FOR THE TREATMENT OF PRIMARY BILIARY CHOLANGITIS (PBC) IN COMBINATION WITHURSODEOXYCHOLIC ACID (UDCA) IN ADULTS WITH AN INADEQUATE RESPONSE TO UDCA, OR AS MONOTHERAPY IN ADULTS UNABLE TO TOLERATE UDCA",
+      "approval_date": "2016-05-27",
+      "status": "withdrawn",
+      "event_date": "2025-11-24",
+      "five_year_state": "unresolved",
+      "alternative_source_ids": "",
+      "action_document_url": "https://www.govinfo.gov/content/pkg/FR-2025-11-24/html/2025-20767.htm",
+      "verification_status": "verified",
+      "review_note": "Federal Register notice 2025-20767 gives both dates for NDA 207999: accelerated approval for PBC on 2016-05-27 and withdrawal on 2025-11-24, after the five-year cutoff.",
+      "review_set": "sample",
+      "supporting_url": ""
+    },
+    {
+      "source_id": "p16-r07",
+      "page": 16,
+      "era": "early",
+      "therapy": "oncology",
+      "application": "NDA 021602",
+      "brand": "VELCADE",
+      "ingredient": "BORTEZOMIB",
+      "indication": "FOR THE TREATMENT OF MULTIPLE MYELOMA PATIENTS WHO HAVE RECEIVED AT LEAST TWO PRIOR THERAPIES AND HAVE DEMONSTRATED DISEASE PROGRESSION ON THE LAST THERAPY",
+      "approval_date": "2003-05-13",
+      "status": "converted",
+      "event_date": "2005-03-25",
+      "five_year_state": "converted",
+      "alternative_source_ids": "",
+      "action_document_url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/21602s006ltr.pdf",
+      "verification_status": "verified",
+      "review_note": "NDA 21-602/S-006 (2005-03-25) fulfilled the original commitments and broadened the multiple myeloma indication from at least two prior therapies to at least one.",
+      "review_set": "sample",
+      "supporting_url": ""
+    },
+    {
+      "source_id": "p16-r03",
+      "page": 16,
+      "era": "early",
+      "therapy": "other",
+      "application": "NDA 021752",
+      "brand": "TRUVADA",
+      "ingredient": "TENOFOVIR DISOPROXIL FUMARATE; EMTRICITABINE",
+      "indication": "IN COMBINATION WITH OTHER ANTIRETROVIRAL AGENTS FOR THE TREATMENT OF HIV INFECTION IN ADULTS",
+      "approval_date": "2004-08-02",
+      "status": "converted",
+      "event_date": "2006-03-08",
+      "five_year_state": "converted",
+      "alternative_source_ids": "",
+      "action_document_url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2006/021752s005ltr.pdf",
+      "verification_status": "verified",
+      "review_note": "NDA 21-752/S-005 for adult HIV-1 confirms fulfillment under 21 CFR 314.510 (p. 1). The letter was signed 2006-03-08 (p. 4), within five years.",
+      "review_set": "sample",
+      "supporting_url": ""
+    },
+    {
+      "source_id": "p14-r10",
+      "page": 14,
+      "era": "late",
+      "therapy": "other",
+      "application": "NDA 021945",
+      "brand": "MAKENA",
+      "ingredient": "HYDROXYPROGESTERO NE CAPROATE",
+      "indication": "TO REDUCE THE RISK OF PRETERM BIRTH IN WOMEN WITH A SINGLETON PREGNANCY WHO HAVE A HISTORY OF SINGLETON SPONTANEOUS PRETERM BIRTH",
+      "approval_date": "2011-02-03",
+      "status": "withdrawn",
+      "event_date": "2023-04-06",
+      "five_year_state": "unresolved",
+      "alternative_source_ids": "",
+      "action_document_url": "https://www.govinfo.gov/content/pkg/FR-2023-05-15/html/2023-10264.htm",
+      "verification_status": "verified",
+      "review_note": "88 FR 30986-87: NDA 021945 for preterm birth risk received accelerated approval on 2011-02-03. Withdrawal took effect 2023-04-06, well after year five.",
+      "review_set": "supplement",
+      "supporting_url": ""
+    }
+  ],
   "verification": {
     "sampled": 10,
+    "supplemental": 1,
     "verified": 10,
+    "context": 1,
+    "indexed": 0,
     "discrepancy": 0,
     "pending": 0
   },
@@ -904,6 +1543,10 @@
             5.945493057384267
           ]
         }
+      },
+      "aic": {
+        "additive": 163.94973301972612,
+        "interaction": 149.69842610482834
       }
     }
   }

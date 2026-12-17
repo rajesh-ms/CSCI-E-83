@@ -58,7 +58,20 @@ def _therapy(indication):
     return "other", "No reviewed oncology term; unrecognized indication (review)"
 
 
-def _fifth_anniversary(approval):
+def non_oncology_target(indication: str) -> str:
+    """Name the first reviewed target, only after selection and therapy coding."""
+    match = _OTHER_TERM.search(" ".join(indication.split()))
+    if not match:
+        return "Unclassified"
+    term = match[0].casefold()
+    if term.startswith("hiv"):
+        return "HIV"
+    if term == "bacillus anthracis":
+        return "Anthrax"
+    return term.capitalize()
+
+
+def fifth_anniversary(approval: date) -> date:
     try:
         return approval.replace(year=approval.year + 5)
     except ValueError:  # February 29 has no counterpart five years later.
@@ -91,7 +104,7 @@ def _eligible_records(records, cutoff):
         approval = date.fromisoformat(row["approval_date"])
         if not 2000 <= approval.year <= 2020:
             continue
-        anniversary = _fifth_anniversary(approval)
+        anniversary = fifth_anniversary(approval)
         if anniversary > cutoff:
             continue
         ref = row["source_id"]
